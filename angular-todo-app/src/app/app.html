@@ -1,0 +1,60 @@
+<div class="bg-gray-100 min-h-screen">
+  <div class="container mx-auto py-4 px-4">
+    <!-- Encabezado -->
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-2xl font-semibold">📋 Gestor de Tareas</h1>
+      <button
+        (click)="onNewTodo()"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+      >
+        <i class="fa fa-plus"></i> Nueva Tarea
+      </button>
+    </div>
+
+    <!-- Buscador -->
+    <div class="bg-white rounded-lg shadow-sm p-4 mb-4">
+      <div class="flex gap-3 items-center">
+        <div class="flex-1">
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+              <i class="fa fa-search"></i>
+            </span>
+            <input
+              type="text"
+              class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              id="buscarTarea"
+              placeholder="Buscar tarea por título..."
+              (input)="onSearch($event)"
+            />
+          </div>
+        </div>
+        <div class="w-32">
+          <button
+            (click)="onClearSearch()"
+            class="w-full bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center justify-center gap-2"
+          >
+            <i class="fa fa-times"></i> Limpiar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <app-todo-list
+      [todos]="filteredTodos"
+      (edit)="onEditTodo($event)"
+      (delete)="onDeleteTodo($event)"
+      (complete)="onCompleteTodo($event)"
+    >
+    </app-todo-list>
+  </div>
+
+  <!-- Modal -->
+  <app-todo-form
+    [isVisible]="showForm"
+    [editingTodo]="editingTodo"
+    (save)="onSaveTodo($event)"
+    (cancel)="onCancelForm()"
+  >
+  </app-todo-form>
+</div>

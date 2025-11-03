@@ -1,0 +1,17 @@
+services:
+  angular-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: angular-todo-app:latest
+    ports:
+      - "7000:80"
+    restart: unless-stopped
+    environment:
+      - API_URL=https://todoapitest.juansegaliz.com/Todos
+    networks:
+      - angular-net
+
+networks:
+  angular-net:
+    driver: bridge

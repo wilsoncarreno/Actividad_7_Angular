@@ -1,0 +1,7 @@
+{
+  "name": "tailwind-todo-app",
+  "version": "1.0.0",
+  "description": "Gestor de Tareas con Tailwind CSS",
+  "scripts": { "start": "http-server -p 80" },
+  "dependencies": { "http-server": "^14.1.1" }
+}   

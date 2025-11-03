@@ -1,0 +1,20 @@
+services:
+  tailwind-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tailwind-frontend:latest
+    ports:
+      - "7000:80"    # Cambia a 7000 para evitar conflictos
+    restart: unless-stopped
+    environment:
+      - API_URL=https://todoapitest.juansegaliz.com/Todos
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - tailwind-net
+
+networks:
+  tailwind-net:
+    driver: bridge

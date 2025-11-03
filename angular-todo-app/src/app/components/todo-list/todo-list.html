@@ -1,0 +1,67 @@
+<div class="table-responsive">
+  <table class="w-full bg-white rounded-lg shadow-sm">
+    <thead class="bg-gray-800 text-white">
+      <tr>
+        <th class="px-4 py-3 text-left">ID</th>
+        <th class="px-4 py-3 text-left">Título</th>
+        <th class="px-4 py-3 text-left">Descripción</th>
+        <th class="px-4 py-3 text-left">Prioridad</th>
+        <th class="px-4 py-3 text-left">Fecha Vencimiento</th>
+        <th class="px-4 py-3 text-left">Estado</th>
+        <th class="px-4 py-3 text-left">Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="cuerpoTareas">
+      <tr *ngIf="todos.length === 0">
+        <td colspan="7" class="px-4 py-3 text-center text-gray-500">Cargando tareas...</td>
+      </tr>
+      <tr
+        *ngFor="let todo of todos"
+        [class.bg-green-50]="todo.isCompleted"
+        class="hover:bg-gray-50"
+      >
+        <td class="px-4 py-3 border-b">{{ todo.id }}</td>
+        <td class="px-4 py-3 border-b">{{ escapeHtml(todo.title) }}</td>
+        <td class="px-4 py-3 border-b">{{ escapeHtml(todo.description || '-') }}</td>
+        <td class="px-4 py-3 border-b">Prioridad {{ todo.priority }}</td>
+        <td class="px-4 py-3 border-b">
+          {{ todo.dueAt ? (todo.dueAt | date : 'shortDate') : '-' }}
+        </td>
+        <td class="px-4 py-3 border-b">
+          <span
+            class="px-2 py-1 rounded-full text-xs"
+            [class.bg-green-100]="todo.isCompleted"
+            [class.text-green-800]="todo.isCompleted"
+            [class.bg-yellow-100]="!todo.isCompleted"
+            [class.text-yellow-800]="!todo.isCompleted"
+          >
+            {{ todo.isCompleted ? 'Completada' : 'Pendiente' }}
+          </span>
+        </td>
+        <td class="px-4 py-3 border-b flex gap-2">
+          <button
+            class="complete-btn bg-green-100 hover:bg-green-200 text-green-800 px-2 py-1 rounded"
+            title="Completar"
+            (click)="onComplete(todo.id)"
+          >
+            <i class="fa-solid fa-check"></i>
+          </button>
+          <button
+            class="edit-btn bg-blue-100 hover:bg-blue-200 text-blue-800 px-2 py-1 rounded"
+            title="Editar"
+            (click)="onEdit(todo)"
+          >
+            <i class="fa-solid fa-pen"></i>
+          </button>
+          <button
+            class="delete-btn bg-red-100 hover:bg-red-200 text-red-800 px-2 py-1 rounded"
+            title="Eliminar"
+            (click)="onDelete(todo.id)"
+          >
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

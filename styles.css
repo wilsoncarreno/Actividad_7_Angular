@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+ th,
+ td {
+   white-space: normal;
+   overflow-wrap: anywhere;
+   font-size: 0.95rem;
+   vertical-align: middle;
+ }
+}
+
+@layer components {
+ .table-responsive {
+   overflow-x: auto;
+ }
+}
